@@ -76,8 +76,7 @@
             //<&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,       //Y軸反転
             <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       //X軸反転
-            <&mouse_runtime_input_processor>,                   //DYA Studio から感度等を変更
-            <&zip_temp_layer 4 10000>;                            //オートマウスレイヤーの選択
+            <&mouse_runtime_input_processor>;                   //DYA Studio から感度等・オートマウスレイヤーを変更
     scroller {
         layers = <5>;
         input-processors = 
@@ -97,15 +96,15 @@
 //   };
 // };
 
-&zip_temp_layer {
-    excluded-positions = <
-//        16 // j
-//        17 // k
-        5  // u
-        6  // i
-
-    >;
-    require-prior-idle-ms = <200>;
+/* オートマウスレイヤー: runtime input processor の temp-layer を使う
+ * - マウスレイヤー(4)にキーが割り当てられている位置なら、どこに置いても押した時にレイヤーが解除されない
+ *   (以前の zip_temp_layer は excluded-positions に書いた位置しか除外できなかった)
+ * - DYA Studio の Trackball タブで ON/OFF・レイヤー番号・遅延時間を変更可能 */
+&mouse_runtime_input_processor {
+    temp-layer-enabled;
+    temp-layer = <4>;
+    temp-layer-activation-delay-ms = <100>;
+    temp-layer-deactivation-delay-ms = <10000>;
 };
 
 

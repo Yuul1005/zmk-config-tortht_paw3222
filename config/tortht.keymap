@@ -36,7 +36,7 @@
     quick-tap-ms = <0>;
 };
 
-&mkp_input_listener { input-processors = <&zip_temp_layer 4 250>; };
+// オートマウスレイヤーは tortht_R.overlay の mouse_runtime_input_processor (temp-layer) で管理
 
 / {
     macros {
