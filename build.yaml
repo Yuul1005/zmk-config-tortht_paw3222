@@ -11,3 +11,13 @@ include:
     shield: tortht_L
   - board: xiao_ble//zmk
     shield: settings_reset
+  # DYA Studio 診断・開発用ビルド（KSCAN 診断・Devtool・Zephyr 設定の閲覧・RPC 性能計測）
+  # 不具合を調べるときに左右両方へ書き込む。普段使いには通常版を使う
+  - board: xiao_ble//zmk
+    shield: tortht_R
+    snippet: studio-rpc-usb-uart;tortht_develop_central
+    artifact-name: tortht_R_develop
+  - board: xiao_ble//zmk
+    shield: tortht_L
+    snippet: tortht_develop_peripheral
+    artifact-name: tortht_L_develop
